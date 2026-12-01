@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Sánchez · Senior QA Automation Engineer</title>
+<meta name="description" content="Senior QA Automation Engineer in Costa Rica. Playwright, TypeScript, CI/CD and AI-assisted testing. Experience, projects and CV.">
+<meta property="og:title" content="Isaac Sánchez · Senior QA Automation Engineer">
+<meta property="og:description" content="Playwright, TypeScript, CI/CD and AI-assisted testing. Experience, projects and CV.">
+<meta property="og:image" content="https://isaac-sanchez-monge.github.io/assets/isaac.jpg">
+<link rel="icon" href="assets/isaac.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8fa; --surface: #ffffff; --text: #14202b; --muted: #556372; --line: #e2e8ee;
+    --brand: #17384d; --accent: #0a84b8; --accent-soft: #e6f4fa; --ok: #1a7f37;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1419; --surface: #141e26; --text: #e6edf3; --muted: #9aa9b7; --line: #22313d;
+      --brand: #9fd3ea; --accent: #4cb8e6; --accent-soft: #10303f; --ok: #3fb950;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  nav .name { font-weight: 800; color: var(--text); }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--muted); font-weight: 500; }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .hero .role { font-size: clamp(19px, 2.6vw, 23px); color: var(--brand); font-weight: 600; margin: 0 0 18px; }
+  .hero p.lead { color: var(--muted); max-width: 600px; margin: 0 0 26px; font-size: 17px; }
+  .hero img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); box-shadow: 0 12px 40px rgba(20,32,43,.15); }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } .hero img { width: 140px; height: 140px; order: -1; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0d1419; } }
+  .btn:hover { text-decoration: none; filter: brightness(1.06); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 64px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .stat b { display: block; font-size: 26px; color: var(--brand); line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  section { padding: 8px 0 56px; scroll-margin-top: 70px; }
+  h2 { font-size: 26px; margin: 0 0 22px; letter-spacing: -0.01em; }
+  h2 small { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+
+  .project { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 20px; align-items: start; }
+  .project img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .project h3 { margin: 0 0 4px; font-size: 21px; }
+  .project .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .project ul { margin: 0 0 14px; padding-left: 18px; color: var(--text); }
+  .project li { margin: 4px 0; }
+  .project.text-only { grid-template-columns: 1fr; }
+  @media (max-width: 820px) { .project { grid-template-columns: 1fr; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag { font-size: 12.5px; font-weight: 600; background: var(--accent-soft); color: var(--brand); padding: 3px 10px; border-radius: 999px; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600; font-size: 15px; }
+
+  .timeline { border-left: 2px solid var(--line); margin-left: 6px; }
+  .job { position: relative; padding: 0 0 26px 24px; }
+  .job::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .job .head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .job h3 { margin: 0; font-size: 18px; }
+  .job h3 span { font-weight: 500; color: var(--muted); }
+  .job .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .job ul { margin: 6px 0 0; padding-left: 18px; }
+  .job li { margin: 3px 0; }
+  .job .step { margin-top: 10px; }
+  .job .step .head h4 { margin: 0; font-size: 15.5px; font-weight: 600; font-style: italic; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .skill h3 { margin: 0 0 8px; font-size: 15px; color: var(--brand); }
+  .skill p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .edu { display: grid; gap: 10px; }
+  .edu div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .edu span { color: var(--muted); font-size: 14px; }
+
+  .contact { background: var(--brand); color: #fff; border-radius: 24px; padding: 36px; text-align: center; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .contact { color: #0d1419; } :root:not([data-theme="light"]) .contact .btn { color: #0d1419; } }
+  .contact h2 { margin-bottom: 8px; }
+  .contact p { margin: 0 0 22px; opacity: .85; }
+  .contact .actions { justify-content: center; }
+  .contact .btn { background: transparent; border-color: currentColor; color: #fff; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; padding: 28px 0 40px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Isaac Sánchez</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <h1>Isaac Sánchez</h1>
+      <p class="role">Senior QA Automation Engineer · Costa Rica</p>
+      <p class="lead">I build test automation that teams trust: fast, stable suites with Playwright and TypeScript, wired into CI, and accelerated with AI agents. 8+ years across retail, fintech and semiconductor companies.</p>
+      <div class="actions">
+        <a class="btn primary" href="assets/Isaac-Sanchez-CV.pdf" download>Download CV</a>
+        <a class="btn" href="https://github.com/isaac-sanchez-monge">GitHub</a>
+        <a class="btn" href="mailto:isaacsanchezmonge@gmail.com">Email me</a>
+      </div>
+    </div>
+    <img src="assets/isaac.jpg" alt="Isaac Sánchez">
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>8+ years</b><span>in QA automation</span></div>
+    <div class="stat"><b>1,250+</b><span>Playwright tests across my own projects</span></div>
+    <div class="stat"><b>~6 min</b><span>targeted feedback, down from 1.5–2 h in CI</span></div>
+    <div class="stat"><b>60%</b><span>faster test authoring with AI agents (RGA)</span></div>
+  </div>
+
+  <section id="projects">
+    <h2><small>Projects</small>What I've built and tested</h2>
+
+    <article class="project">
+      <a href="https://contratacr.com"><img src="assets/contratacr.jpg" alt="ContrataCR home page" loading="lazy"></a>
+      <div>
+        <h3>ContrataCR</h3>
+        <div class="meta">Founder &amp; Builder · side project · 2026 – present</div>
+        <div class="tags"><span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">GitHub Actions</span><span class="tag">AI agents</span></div>
+        <ul>
+          <li>Two-sided services marketplace in production on web, iOS and Android.</li>
+          <li>Test strategy: 900+ Playwright tests in 210+ spec files (UI, API and contract), run on desktop and mobile Chromium, with a nightly sharded regression and a weekly WebKit run.</li>
+          <li>21 GitHub Actions workflows: security and dependency audit, migration drift, Cloudflare compatibility, native mobile regression and scheduled jobs.</li>
+          <li>Local test stack (Docker + Supabase CLI + production build) that cut targeted feedback from 1.5–2 h to about 6 minutes, plus change-based test selection in CI.</li>
+        </ul>
+        <div class="links">
+          <a href="https://contratacr.com">Website ↗</a>
+          <a href="https://apps.apple.com/cr/app/contratacr/id6794559661">App Store ↗</a>
+          <a href="https://play.google.com/store/apps/details?id=com.contratacr.app">Google Play ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <a href="https://isaac-sanchez-monge.github.io/qa-automation-portfolio/"><img src="assets/qa-report.jpg" alt="Playwright HTML report with all tests passing" loading="lazy"></a>
+      <div>
+        <h3>QA Automation Portfolio</h3>
+        <div class="meta">Open source · reference test suite</div>
+        <div class="tags"><span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">zod</span><span class="tag">axe-core</span><span class="tag">CI sharding</span></div>
+        <ul>
+          <li>UI tests on desktop and mobile with page objects exposed as fixtures and a single login per run (storageState).</li>
+          <li>API tests with token auth and zod contract validation; accessibility scans with axe-core.</li>
+          <li>Known bugs tracked as code with <code>test.fail()</code>, including a real HTTP 404 the suite found.</li>
+          <li>3-shard GitHub Actions pipeline that merges and publishes the HTML report.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/isaac-sanchez-monge/qa-automation-portfolio">Code ↗</a>
+          <a href="https://isaac-sanchez-monge.github.io/qa-automation-portfolio/">Live test report ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <a href="https://sgsolutionscr.com"><img src="assets/sgsolutions.jpg" alt="SG Solutions store home page" loading="lazy"></a>
+      <div>
+        <h3>SG Solutions e-commerce platform</h3>
+        <div class="meta">Developer &amp; QA · for a former employer · 2026</div>
+        <div class="tags"><span class="tag">Playwright</span><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Cloudflare Workers</span><span class="tag">SQL tests</span></div>
+        <ul>
+          <li>Bilingual web store and admin panel for a technology retailer, in production.</li>
+          <li>~350 Playwright tests in 159 spec files, organized in 48 focused suites: checkout, payments in sandbox, MFA, admin workflows, transactional emails and the supplier catalog.</li>
+          <li>22 database tests on an in-memory Postgres (PGlite), with no Docker needed.</li>
+          <li>A "purchases without real charges" suite on every pull request, and an hourly supplier-catalog sync guarded by its own tests.</li>
+        </ul>
+        <div class="links"><a href="https://sgsolutionscr.com">Website ↗</a></div>
+      </div>
+    </article>
+    <article class="project text-only">
+      <div>
+        <h3>Cámara Empresarial de Atenas website</h3>
+        <div class="meta">Developer &amp; QA · client project · launching 2026</div>
+        <div class="tags"><span class="tag">Playwright</span><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">MapLibre</span><span class="tag">Cloudflare</span></div>
+        <ul>
+          <li>Website for a local chamber of commerce: member directory with an interactive map, forms and an admin area.</li>
+          <li>Playwright suite covering public pages, the directory, forms, access control, admin and visibility rules, run on desktop and mobile, also against the Cloudflare preview build.</li>
+          <li>CI on every change: lint, type check, production build and the end-to-end suite against a local Supabase database.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2><small>Experience</small>Where I've worked</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="head"><h3>RGA <span>· Senior QA Automation Engineer</span></h3><span class="date">02/2025 – 11/2026</span></div>
+        <ul>
+          <li>Integrated GitHub Copilot and custom AI agents into the automation workflow, increasing test development speed by 60%.</li>
+          <li>Developed an AI-powered utility that generates Playwright tests from Gherkin requirements.</li>
+          <li>Defined coding standards for UI and API suites integrated with Jenkins and GitHub Actions.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>Intel <span>· Senior QA Automation Engineer</span></h3><span class="date">04/2024 – 12/2024</span></div>
+        <ul>
+          <li>Optimized enterprise frameworks with Playwright and Appium, reducing flakiness and execution time.</li>
+          <li>Automated root-cause analysis scripts that saved the team 10+ hours a week of triage.</li>
+          <li>Coached junior engineers on C# and TypeScript automation.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>Experian <span>· Senior QA Automation Engineer</span></h3><span class="date">07/2022 – 04/2024</span></div>
+        <ul>
+          <li>Expanded Cypress and Cucumber coverage of critical financial flows to 90%+ of core business logic.</li>
+          <li>Integrated JMeter into the CI/CD pipeline to catch performance regressions before production.</li>
+          <li>Containerized test environments with DevOps for consistent runs locally and on Azure.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>SG Solutions</h3><span class="date">01/2018 – 06/2022</span></div>
+        <div class="step">
+          <div class="head"><h4>QA Automation Engineer</h4><span class="date">07/2018 – 06/2022</span></div>
+          <ul>
+            <li>Built the initial Selenium and Java UI suite, migrating 70% of manual regression tests.</li>
+            <li>Set up the department's first automated gate in GitHub Actions on every PR.</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="head"><h4>QA Intern</h4><span class="date">01/2018 – 06/2018</span></div>
+          <ul><li>Manual regression and exploratory testing, test cases and defect reports, then first smoke-test automation.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2><small>Skills</small>Toolbox</h2>
+    <div class="skills">
+      <div class="skill"><h3>Test automation</h3><p>Playwright, Cypress, Selenium WebDriver, Appium</p></div>
+      <div class="skill"><h3>Languages</h3><p>TypeScript / JavaScript, C#, Python, Java</p></div>
+      <div class="skill"><h3>AI-assisted QA</h3><p>GitHub Copilot, AI agent orchestration for test generation, LLM-based bug analysis</p></div>
+      <div class="skill"><h3>API, performance &amp; a11y</h3><p>Postman, Bruno, JMeter, axe-core</p></div>
+      <div class="skill"><h3>CI/CD &amp; DevOps</h3><p>GitHub Actions, Jenkins, Azure DevOps, Docker</p></div>
+      <div class="skill"><h3>Strategy</h3><p>BDD/TDD, shift-left testing, risk-based test selection</p></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2><small>Education</small>Studies &amp; languages</h2>
+    <div class="edu">
+      <div><b>Bachelor's Degree in Software Engineering · Universidad Latinoamericana de Ciencia y Tecnología</b><span>09/2018 – 08/2021</span></div>
+      <div><b>Spanish (native) · English (C2)</b><span>Bilingual school, San Rafael de Atenas</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Let's talk</h2>
+      <p>Open to remote Senior QA Automation / SDET roles.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:isaacsanchezmonge@gmail.com">isaacsanchezmonge@gmail.com</a>
+        <a class="btn" href="https://wa.me/50686162043">WhatsApp +506 8616 2043</a>
+        <a class="btn" href="assets/Isaac-Sanchez-CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Isaac Sánchez · Costa Rica</footer>
+</body>
+</html>
